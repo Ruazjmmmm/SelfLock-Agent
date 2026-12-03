@@ -1,0 +1,19 @@
+name: iOS build
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SelfLock-Agent
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project SelfLock.xcodeproj -scheme SelfLock -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
