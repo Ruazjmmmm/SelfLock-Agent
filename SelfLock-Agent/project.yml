@@ -1,0 +1,17 @@
+name: SelfLock
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SelfLock:
+    type: application
+    platform: iOS
+    sources:
+      - path: iOS
+        excludes: [SelfLock.entitlements]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.selflock.agent
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_ENTITLEMENTS: iOS/SelfLock.entitlements
+        SWIFT_VERSION: "5.0"
